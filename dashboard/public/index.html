@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>Loopy - execution intelligence</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="mark">[L]</span>
+        <div class="brand-text">
+          <div class="name">LOOPY</div>
+          <div class="tag">learning-based operational optimization</div>
+        </div>
+      </div>
+      <div class="topright">
+        <div class="live"><span id="live-dot" class="dot dot-idle"></span><span id="live-label">connecting</span></div>
+        <div class="datadir" id="datadir">-</div>
+      </div>
+    </header>
+
+    <div class="shell">
+      <aside class="sidebar">
+        <div class="side-block">
+          <label class="side-label" for="session-select">session</label>
+          <select id="session-select"></select>
+          <div id="session-meta" class="session-meta"></div>
+        </div>
+
+        <nav class="tabs" id="tabs">
+          <button class="tab active" data-tab="overview">Overview</button>
+          <button class="tab" data-tab="execution">Execution monitor</button>
+          <button class="tab" data-tab="intelligence">Loopy intelligence</button>
+          <button class="tab" data-tab="efficiency">Efficiency</button>
+          <button class="tab" data-tab="learning">Learning &amp; library</button>
+        </nav>
+
+        <div class="side-block side-foot">
+          <button id="refresh" class="btn">refresh</button>
+          <a class="btn" href="/install" target="_blank" rel="noreferrer">install &amp; docs</a>
+          <div id="updated" class="muted small">-</div>
+        </div>
+      </aside>
+
+      <main class="main">
+        <div id="empty" class="empty hidden">
+          <div class="empty-box">
+            <div class="empty-title">No captured sessions yet</div>
+            <p>
+              Loopy captures real OpenCode tool executions through its plugin. Nothing here is
+              fabricated, so this view stays empty until an instrumented session runs.
+            </p>
+            <ol>
+              <li><code>node scripts/prepare-demo.js</code> to build the demo projects.</li>
+              <li>Run an OpenCode session inside <code>demo/loopy</code>.</li>
+              <li>This dashboard updates automatically over SSE.</li>
+            </ol>
+            <pre>opencode run --auto --dir demo/loopy "Run 'npm start' to check the service, then fix it."</pre>
+          </div>
+        </div>
+
+        <div id="content">
+          <section class="panel" id="panel-overview"></section>
+          <section class="panel hidden" id="panel-execution"></section>
+          <section class="panel hidden" id="panel-intelligence"></section>
+          <section class="panel hidden" id="panel-efficiency"></section>
+          <section class="panel hidden" id="panel-learning"></section>
+        </div>
+      </main>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

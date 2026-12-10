@@ -4,6 +4,7 @@ _testproj/
 plugin-test/
 demo/baseline/
 demo/loopy/
+demo/runs/
 *.log
 *.tmp
 json-out.txt

@@ -8,10 +8,12 @@
     "node": ">=18"
   },
   "scripts": {
+    "start": "node dashboard/server.js",
     "dashboard": "node dashboard/server.js",
     "test": "node tests/run-tests.js",
     "compare": "node scripts/compare.js",
     "demo": "node scripts/run-comparison.js",
+    "prepare-demo": "node scripts/prepare-demo.js",
     "reset-data": "node scripts/reset-data.js"
   }
 }
