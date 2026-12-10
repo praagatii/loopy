@@ -108,11 +108,12 @@ function fmt(kind, value) {
 
 function delta(kind, before, after) {
   const diff = (Number(after) || 0) - (Number(before) || 0)
-  const sign = diff > 0 ? "+" : ""
-  if (kind === "rate") return `${sign}${(diff * 100).toFixed(1)}pp`
-  if (kind === "duration") return diff === 0 ? "0" : `${sign}${fmtDuration(Math.abs(diff))}`.replace("+-", "+")
-  if (kind === "cost") return diff === 0 ? "0" : `${sign}$${Math.abs(diff).toFixed(4)}`
-  return `${sign}${fmtNumber(diff)}`
+  const sign = diff > 0 ? "+" : diff < 0 ? "-" : ""
+  if (diff === 0) return "0"
+  if (kind === "rate") return `${sign}${(Math.abs(diff) * 100).toFixed(1)}pp`
+  if (kind === "duration") return `${sign}${fmtDuration(Math.abs(diff))}`
+  if (kind === "cost") return `${sign}$${Math.abs(diff).toFixed(4)}`
+  return `${sign}${fmtNumber(Math.abs(diff))}`
 }
 
 const rows = [

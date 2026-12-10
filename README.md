@@ -298,7 +298,7 @@ Server-Sent Events and also polls as a fallback.
 - **Learning & library** — recovery outcomes and the active known-error catalogue.
 
 All numbers come from captured events. Internal `loopy_*` calls are stored but excluded from agent
-metrics. There is no sample or demo data in the UI.
+metrics. The UI contains no fabricated sample data; demo sessions appear only after you run them.
 
 ## Baseline comparison
 
