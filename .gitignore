@@ -1,0 +1,10 @@
+node_modules/
+data/
+_testproj/
+plugin-test/
+demo/baseline/
+demo/loopy/
+*.log
+*.tmp
+json-out.txt
+.DS_Store

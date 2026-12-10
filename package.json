@@ -1,0 +1,17 @@
+{
+  "name": "loopy",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Loopy - a reliability and optimization layer for OpenCode agents.",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "dashboard": "node dashboard/server.js",
+    "test": "node tests/run-tests.js",
+    "compare": "node scripts/compare.js",
+    "demo": "node scripts/run-comparison.js",
+    "reset-data": "node scripts/reset-data.js"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "loopy-demo-service",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Fixture used by the Loopy baseline-vs-Loopy demonstration.",
+  "scripts": {
+    "start": "node task.js",
+    "init": "node init.js"
+  }
+}
