@@ -2,6 +2,8 @@ import { spawnSync } from "node:child_process"
 import { mkdirSync, writeFileSync } from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
+import { resolveDataDir } from "../core/util.js"
+import { ingestJsonl } from "./ingest-json.js"
 import { prepareDemo } from "./prepare-demo.js"
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
@@ -107,7 +109,13 @@ function runSession(label, directory, title) {
   console.log(`[${label}] logs: ${path.relative(ROOT, fileBase)}.{jsonl,stderr.log}`)
   const tail = stderr.trim().split(/\r?\n/).slice(-8).join("\n")
   if (tail) console.log(`[${label}] stderr tail:\n${tail}`)
-  return { sessionID, status: result.status, log: fileBase, meta }
+  return {
+    sessionID,
+    status: result.status,
+    log: fileBase,
+    stdoutPath: `${fileBase}.jsonl`,
+    meta,
+  }
 }
 
 function ensureOpencode() {
@@ -142,6 +150,17 @@ if (!baseline.sessionID || !assisted.sessionID) {
   console.error("Run `npm run compare` to list captured sessions and compare manually.")
   process.exit(1)
 }
+
+const dataDir = path.resolve(process.env.LOOPY_HOME || resolveDataDir())
+const ingested = ingestJsonl({
+  file: baseline.stdoutPath,
+  dataDir,
+  title: "Loopy baseline",
+  directory: dirs.baseline,
+})
+console.log(
+  `\n[baseline] ingested ${ingested.addedCalls} real calls and ${ingested.addedUsages} usage records (baseline has no plugin)`,
+)
 
 const summary = {
   at: new Date().toISOString(),

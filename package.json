@@ -14,6 +14,8 @@
     "compare": "node scripts/compare.js",
     "demo": "node scripts/run-comparison.js",
     "prepare-demo": "node scripts/prepare-demo.js",
+    "verify": "node scripts/verify.js",
+    "ingest": "node scripts/ingest-json.js",
     "reset-data": "node scripts/reset-data.js"
   }
 }

@@ -105,6 +105,8 @@ site/index.html           landing/installation page, served at /install
 scripts/prepare-demo.js   build baseline and loopy demo projects
 scripts/run-comparison.js real baseline-vs-assisted comparison harness
 scripts/compare.js        compare two captured sessions
+scripts/ingest-json.js    reconstruct baseline records from OpenCode JSON
+scripts/verify.js         verify install, plugin path and captured events
 scripts/reset-data.js     clear captured data
 demo/fixture-template/    deliberately broken service fixture
 tests/run-tests.js        acceptance + core test suite
@@ -156,6 +158,15 @@ There is no npm package and no installer yet. The instructions above are the tes
 not copy an absolute path that does not exist on your machine.
 
 ### Verify the connection
+
+Run the connection check against the project you configured:
+
+```powershell
+npm run verify -- --project "C:/path/to/your-project"
+```
+
+It checks that OpenCode is on PATH, `opencode.json` exists and parses, the plugin entry resolves to a
+real file, and the shared data directory contains captured events.
 
 - Run a session that calls at least one tool.
 - Start `npm run dashboard` and confirm the session appears with real calls.
@@ -300,7 +311,19 @@ npm run demo
 `scripts/run-comparison.js` prepares identical fixtures, runs `opencode run --auto` for each, records
 the JSON streams under `demo/runs/` (gitignored), extracts the session IDs, and calls the comparison.
 
-To compare existing sessions manually:
+The baseline runs without the plugin, so it writes no Loopy files. After the run,
+`scripts/ingest-json.js` reconstructs its real `tool_call` and `usage` records from OpenCode's
+`--format json` stream, deduplicating by call/message ID. The assisted run is captured live by the
+plugin. Both sessions then sit in the same data directory and are compared using identical metric
+rules.
+
+To ingest a baseline stream manually:
+
+```powershell
+node scripts/ingest-json.js --file demo/runs/baseline-....jsonl --title "Loopy baseline" --dir demo/baseline
+```
+
+To compare existing sessions:
 
 ```powershell
 npm run compare
@@ -311,6 +334,27 @@ npm run compare -- --baseline ses_a --loopy ses_b --json
 The comparison reports calls, failures, repeats, success rate, tool duration, span, tokens, cost,
 findings, surfaced recommendations, validated/failed recoveries, loops and Loopy assists. Metrics
 exclude internal Loopy calls.
+
+### Verified local run
+
+On 2026-12-10 with OpenCode 1.19.4, the same fixture and a prompt that asks the agent to retry
+`npm start` up to two times before investigating:
+
+| metric | baseline `ses_d9ee0058effeUnDvw8j1NermVh` | assisted `ses_d9edf616cffeu1gbchSwSEWp71` |
+| --- | --- | --- |
+| tool calls | 10 | 8 |
+| failed calls | 3 | 1 |
+| repeated calls | 3 | 0 |
+| success rate | 70% | 87.5% |
+| tool duration | 6.2s | 2.9s |
+| session span | 23.8s | 18.7s |
+| tokens | 80,508 | 62,468 |
+| loopy assists (internal calls) | 0 | 1 |
+
+In the assisted run the agent invoked `loopy_insights` after the first failure, before the
+two-failure finding threshold, then changed approach and succeeded. That is why the assisted session
+shows one assist and zero findings: the nudge prevented the retry loop before a finding could form.
+Results vary by model and provider; the harness reports captured data, not a fixed score.
 
 ## Tests
 
@@ -351,7 +395,8 @@ Implemented:
 - `loopy_insights` / `loopy_status` tools and system-transform alerts.
 - Recovery validation and persistent learning outcomes.
 - Read-only dashboard plus landing/installation page.
-- Baseline-vs-assisted comparison harness.
+- Baseline-vs-assisted comparison harness with baseline ingestion from OpenCode JSON streams.
+- Connection verifier for install, plugin path and captured events.
 - Acceptance test suite and documentation.
 
 Partially implemented:

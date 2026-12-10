@@ -330,6 +330,15 @@ npm run dashboard</pre>
                   <p style="margin-top:10px">Open <code>http://127.0.0.1:4591/</code>. The session appears in the selector and the execution monitor fills with real calls.</p>
                 </li>
                 <li>
+                  <h3>Run the connection check</h3>
+                  <p>From the Loopy repository, point the verifier at the project you configured. It checks the config, the plugin file and captured events.</p>
+                  <div class="snippet">
+                    <pre id="snippet-verify">cd C:/path/to/loopy
+npm run verify -- --project "C:/path/to/your-project"</pre>
+                    <button class="copy" data-copy="snippet-verify">copy</button>
+                  </div>
+                </li>
+                <li>
                   <h3>Ask the agent for Loopy status</h3>
                   <p>
                     In OpenCode, ask it to call <code>loopy_status</code> (or <code>loopy_insights</code>
